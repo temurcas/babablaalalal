@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Oʻzbekiston | Yashil hudud va ifloslanish monitoringi</title>
+
+<!-- AOS -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+/* =========================
+   GLOBAL STYLE
+========================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(120deg,#e8f5e9,#f1f8e9);
+    color:#222;
+}
+
+a{
+    text-decoration:none;
+    color:#1b5e20;
+    font-weight:600;
+}
+
+h1,h2,h3{
+    letter-spacing:1px;
+}
+
+/* =========================
+   HEADER
+========================= */
+header{
+    background:linear-gradient(90deg,#1b5e20,#2e7d32);
+    color:white;
+    padding:60px 20px;
+    text-align:center;
+}
+
+header p{
+    max-width:900px;
+    margin:20px auto;
+    font-size:18px;
+    line-height:1.6;
+}
+
+/* =========================
+   SECTION
+========================= */
+section{
+    padding:70px 6%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title h2{
+    font-size:34px;
+    color:#1b5e20;
+}
+
+.section-title p{
+    margin-top:15px;
+    font-size:17px;
+    color:#555;
+}
+
+/* =========================
+   STATS BOX
+========================= */
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.stat-box{
+    background:white;
+    border-radius:16px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    transition:.4s;
+}
+
+.stat-box:hover{
+    transform:translateY(-10px);
+}
+
+.stat-box h3{
+    font-size:38px;
+    color:#2e7d32;
+}
+
+.stat-box span{
+    display:block;
+    margin-top:10px;
+    color:#555;
+}
+
+/* =========================
+   REGION CARDS
+========================= */
+.regions{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.region{
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 15px 35px rgba(0,0,0,.1);
+    transition:.4s;
+}
+
+.region:hover{
+    transform:scale(1.03);
+}
+
+.region h3{
+    margin-bottom:15px;
+    color:#1b5e20;
+}
+
+.bar{
+    background:#ddd;
+    height:18px;
+    border-radius:20px;
+    overflow:hidden;
+    margin:10px 0;
+}
+
+.fill-green{
+    background:#4caf50;
+    height:100%;
+}
+
+.fill-red{
+    background:#e53935;
+    height:100%;
+}
+
+.region small{
+    color:#666;
+}
+
+.region a{
+    display:inline-block;
+    margin-top:15px;
+}
+
+/* =========================
+   CHART
+========================= */
+.chart-box{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer{
+    background:#1b5e20;
+    color:white;
+    padding:40px;
+    text-align:center;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media(max-width:768px){
+    header h1{font-size:28px;}
+    .section-title h2{font-size:26px;}
+}
+</style>
+</head>
+
+<body>
+
+<header data-aos="fade-down">
+    <h1>Oʻzbekiston Yashil Hudud va Ifloslanish Monitoring Platformasi</h1>
+    <p>
+        Ushbu loyiha Oʻzbekiston hududlaridagi ekologik holatni tahlil qilish,
+        yashil hududlar ulushi va ifloslanish darajasini vizual ko‘rinishda taqdim etish
+        uchun ishlab chiqildi.
+    </p>
+</header>
+
+<section>
+<div class="section-title" data-aos="fade-up">
+    <h2>Umumiy Statistik Maʼlumotlar</h2>
+    <p>Respublika boʻyicha umumiy ekologik holat</p>
+</div>
+
+<div class="stats">
+    <div class="stat-box" data-aos="zoom-in">
+        <h3>42%</h3>
+        <span>O‘rtacha ifloslanish</span>
+    </div>
+    <div class="stat-box" data-aos="zoom-in" data-aos-delay="100">
+        <h3>58%</h3>
+        <span>Yashil hududlar</span>
+    </div>
+    <div class="stat-box" data-aos="zoom-in" data-aos-delay="200">
+        <h3>14</h3>
+        <span>Hududlar soni</span>
+    </div>
+    <div class="stat-box" data-aos="zoom-in" data-aos-delay="300">
+        <h3>2030</h3>
+        <span>Yashil strategiya maqsadi</span>
+    </div>
+</div>
+</section>
+
+<section>
+<div class="section-title" data-aos="fade-up">
+    <h2>Viloyatlar Kesimida</h2>
+    <p>Har bir hudud bo‘yicha ekologik ko‘rsatkichlar</p>
+</div>
+
+<div class="regions">
+
+<!-- Toshkent -->
+<div class="region" data-aos="fade-up">
+<h3>Toshkent</h3>
+<div class="bar"><div class="fill-red" style="width:45%"></div></div>
+<small>Ifloslanish: 45%</small>
+<div class="bar"><div class="fill-green" style="width:55%"></div></div>
+<small>Yashil hudud: 55%</small>
+<a href="https://uz.wikipedia.org/wiki/Toshkent" target="_blank">Batafsil</a>
+</div>
+
+<!-- Samarqand -->
+<div class="region" data-aos="fade-up" data-aos-delay="100">
+<h3>Samarqand</h3>
+<div class="bar"><div class="fill-red" style="width:38%"></div></div>
+<small>Ifloslanish: 38%</small>
+<div class="bar"><div class="fill-green" style="width:62%"></div></div>
+<small>Yashil hudud: 62%</small>
+<a href="#">Batafsil</a>
+</div>
+
+<!-- Farg‘ona -->
+<div class="region" data-aos="fade-up" data-aos-delay="200">
+<h3>Fargʻona</h3>
+<div class="bar"><div class="fill-red" style="width:52%"></div></div>
+<small>Ifloslanish: 52%</small>
+<div class="bar"><div class="fill-green" style="width:48%"></div></div>
+<small>Yashil hudud: 48%</small>
+<a href="#">Batafsil</a>
+</div>
+
+<!-- Qoraqalpog‘iston -->
+<div class="region" data-aos="fade-up" data-aos-delay="300">
+<h3>Qoraqalpogʻiston</h3>
+<div class="bar"><div class="fill-red" style="width:60%"></div></div>
+<small>Ifloslanish: 60%</small>
+<div class="bar"><div class="fill-green" style="width:40%"></div></div>
+<small>Yashil hudud: 40%</small>
+<a href="#">Batafsil</a>
+</div>
+
+</div>
+</section>
+
+<section>
+<div class="section-title" data-aos="fade-up">
+    <h2>Vizual Analitika</h2>
+    <p>Grafik orqali solishtirish</p>
+</div>
+
+<div class="chart-box" data-aos="zoom-in">
+<canvas id="ecoChart"></canvas>
+</div>
+</section>
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oʻzbekiston | Ekologik Monitoring</title>
+
+<!-- AOS -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+*{margin:0; padding:0; box-sizing:border-box;}
+body{font-family:'Segoe UI',sans-serif; background:linear-gradient(120deg,#e8f5e9,#f1f8e9); color:#222;}
+a{text-decoration:none; color:#1b5e20; font-weight:600;}
+h1,h2,h3{letter-spacing:1px;}
+
+header{background:linear-gradient(90deg,#1b5e20,#2e7d32); color:white; padding:60px 20px; text-align:center;}
+header p{max-width:900px; margin:20px auto; font-size:18px; line-height:1.6;}
+
+section{padding:70px 6%;}
+.section-title{text-align:center; margin-bottom:60px;}
+.section-title h2{font-size:34px; color:#1b5e20;}
+.section-title p{margin-top:15px; font-size:17px; color:#555;}
+
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:25px;}
+.stat-box{background:white; border-radius:16px; padding:30px; text-align:center; box-shadow:0 10px 25px rgba(0,0,0,0.08); transition:.4s;}
+.stat-box:hover{transform:translateY(-10px);}
+.stat-box h3{font-size:38px; color:#2e7d32;}
+.stat-box span{display:block; margin-top:10px; color:#555;}
+
+.regions{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:30px;}
+.region{background:white; border-radius:20px; padding:25px; box-shadow:0 15px 35px rgba(0,0,0,.1); transition:.4s;}
+.region:hover{transform:scale(1.03);}
+.region h3{margin-bottom:15px; color:#1b5e20;}
+.bar{background:#ddd; height:18px; border-radius:20px; overflow:hidden; margin:10px 0;}
+.fill-green{background:#4caf50; height:100%;}
+.fill-red{background:#e53935; height:100%;}
+.region small{color:#666;}
+.region a{display:inline-block; margin-top:15px;}
+.extra-info{margin-top:15px; font-size:14px; color:#444;}
+
+.chart-box{background:white; padding:40px; border-radius:20px; box-shadow:0 10px 25px rgba(0,0,0,.08);}
+
+footer{background:#1b5e20; color:white; padding:40px; text-align:center;}
+
+@media(max-width:768px){
+header h1{font-size:28px;}
+.section-title h2{font-size:26px;}
+}
+</style>
+</head>
+
+<body>
+
+<header data-aos="fade-down">
+    <h1>Oʻzbekiston Ekologik Monitoring Platformasi</h1>
+    <p>Hududlar bo‘yicha yashil hududlar, ifloslanish va daraxt turlari ma’lumotlarini ko‘rsatadi.</p>
+</header>
+
+
+
+<section>
+<div class="section-title" data-aos="fade-up">
+    <h2>Viloyatlar Kesimida</h2>
+    <p>Har bir viloyat bo‘yicha batafsil ekologik ko‘rsatkichlar</p>
+</div>
+
+<div class="regions">
+
+<!-- Viloyat namunalari -->
+<div class="region" data-aos="fade-up">
+<h3>Toshkent</h3>
+<div class="bar"><div class="fill-red" style="width:45%"></div></div><small>Ifloslanish: 45%</small>
+<div class="bar"><div class="fill-green" style="width:55%"></div></div><small>Yashil hudud: 55%</small>
+<div class="extra-info">
+    <strong>Daraxt turlari:</strong> Archa, Qizil qarag‘ay, Sadr<br>
+    <strong>Suv havzalari:</strong> Bo‘riboy, Chirchiq<br>
+    <strong>Qishloq xo‘jaligi:</strong> Bug‘doy, G‘alla
+</div>
+<a href="https://uz.wikipedia.org/wiki/Toshkent" target="_blank">Batafsil</a>
+</div>
+
+<div class="region" data-aos="fade-up" data-aos-delay="100">
+<h3>Samarqand</h3>
+<div class="bar"><div class="fill-red" style="width:38%"></div></div><small>Ifloslanish: 38%</small>
+<div class="bar"><div class="fill-green" style="width:62%"></div></div><small>Yashil hudud: 62%</small>
+<div class="extra-info">
+    <strong>Daraxt turlari:</strong> Bodom, Olma, Yalpiz<br>
+    <strong>Suv havzalari:</strong> Zeravshan<br>
+    <strong>Qishloq xo‘jaligi:</strong> Paxta, Bug‘doy
+</div>
+<a href="https://uz.wikipedia.org/wiki/Samarqand" target="_blank">Batafsil</a>
+</div>
+
+<!-- Shu uslubda yana 10 viloyat qo'shish mumkin -->
+<!-- Masalan: Farg‘ona, Andijon, Namangan, Buxoro, Xorazm, Sirdaryo, Jizzax, Navoiy, Surxondaryo, Qoraqalpog‘iston -->
+
+</div>
+</section>
+
+<!-- Qo'shimcha section -->
+<section>
+  <div class="section-title" data-aos="fade-up">
+    <h2>Daraxtlar Taqqoslanishi</h2>
+    <p>Har bir viloyatda musr yog‘ayotgan vs musr tashagan daraxtlar</p>
+  </div>
+
+  <div class="stats" id="treeComparison">
+    <!-- JS bilan dinamik qo'shiladi -->
+  </div>
+</section>
+
+<script>
+const treeData = {
+    'Toshkent': {good: 12000, bad: 3500},
+    'Samarqand': {good: 9500, bad: 2800},
+    'Fargona': {good: 8000, bad: 4200},
+    'Andijon': {good: 8500, bad: 3000},
+    'Namangan': {good: 9000, bad: 2500},
+    'Buxoro': {good: 7000, bad: 4000},
+    'Xorazm': {good: 6800, bad: 3200},
+    'Sirdaryo': {good: 7600, bad: 2800},
+    'Jizzax': {good: 7200, bad: 2700},
+    'Navoiy': {good: 6000, bad: 3300},
+    'surxan/yo': {good: 9800, bad: 2100},
+    
+};
+
+const container = document.getElementById('treeComparison');
+
+for(let region in treeData){
+    const data = treeData[region];
+    const div = document.createElement('div');
+    div.classList.add('stat-box');
+    div.innerHTML = `
+        <h3>${region}</h3>
+        <canvas id="chart-${region}"></canvas>
+    `;
+    container.appendChild(div);
+
+    new Chart(document.getElementById(`chart-${region}`), {
+        type: 'doughnut',
+        data: {
+            labels:['Sog‘lom daraxtlar','Zarar ko‘rgan daraxtlar'],
+            datasets:[{
+                data:[data.good,data.bad],
+                backgroundColor:['#4caf50','#e53935']
+            }]
+        },
+        options:{
+            responsive:true,
+            plugins:{legend:{position:'bottom'}}
+        }
+    });
+}
+</script>
+
+
+
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({duration:1200, once:true});
+
+const ctx = document.getElementById('ecoChart');
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Toshkent','Samarqand','Fargʻona','Andijon','Namangan','Buxoro','Xorazm','Sirdaryo','Jizzax','Navoiy','Surxondaryo','Qoraqalpogʻiston'],
+        datasets: [
+            {label:'Ifloslanish %', data:[45,38,52,40,35,50,48,42,39,55,37,60], backgroundColor:'#e53935'},
+            {label:'Yashil hudud %', data:[55,62,48,60,65,50,52,58,61,45,63,40], backgroundColor:'#43a047'}
+        ]
+    },
+    options:{responsive:true, plugins:{legend:{position:'top'}}}
+});
+</script>
+
+</body>
+</html>
+
+
+<!-- Leaflet JS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<!-- <script>
+
+  // Xarita yaratish
+  var map = L.map('map').setView([41.0, 64.5], 5);
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18
+  }).addTo(map);
+
+  // Viloyatlar ma'lumotlari
+  var regions = [
+    {name:"Toshkent", lat:41.3, lng:69.2, iflos:45, yashil:55},
+    {name:"Samarqand", lat:39.6, lng:66.9, iflos:38, yashil:62},
+    {name:"Farg‘ona", lat:40.4, lng:71.8, iflos:52, yashil:48},
+    {name:"Qoraqalpog‘iston", lat:42.5, lng:59.6, iflos:60, yashil:40},
+    {name:"Andijon", lat:40.8, lng:72.3, iflos:50, yashil:50},
+    {name:"Namangan", lat:41.0, lng:71.7, iflos:42, yashil:58},
+    {name:"Buxoro", lat:39.8, lng:64.4, iflos:47, yashil:53},
+    {name:"Navoiy", lat:40.1, lng:65.3, iflos:36, yashil:64},
+    {name:"Jizzax", lat:40.1, lng:67.8, iflos:41, yashil:59},
+    {name:"Sirdaryo", lat:40.6, lng:68.8, iflos:39, yashil:61},
+    {name:"Xorazm", lat:41.6, lng:60.6, iflos:55, yashil:45},
+    {name:"Qashqadaryo", lat:38.8, lng:66.8, iflos:48, yashil:52}
+  ];
+
+  // Rang funksiyasi
+  function getColor(iflos){
+    return iflos > 55 ? '#e53935' :
+           iflos > 45 ? '#fb8c00' :
+           iflos > 35 ? '#ffee58' :
+                        '#43a047';
+  }
+
+  // Markerlar va tooltiplar
+  regions.forEach(function(region){
+    var circle = L.circle([region.lat, region.lng], {
+      color: getColor(region.iflos),
+      fillColor: getColor(region.iflos),
+      fillOpacity: 0.6,
+      radius: 50000
+    }).addTo(map);
+
+    circle.bindPopup(
+      `<b>${region.name}</b><br>
+       Ifloslanish: ${region.iflos}%<br>
+       Yashil hudud: ${region.yashil}%`
+    );
+  });
+</script> -->
+
+<section id="worldMap" style="height:700px;"></section>
+
+<script>
+  // Butun dunyo xaritasi
+  var map = L.map('worldMap').setView([20, 0], 2); // markaz: dunyo markazi, zoom: 2
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18
+  }).addTo(map);
+
+  // Dunyo shaharlarining misol ma'lumotlari (asosiy shaharlar)
+  var cities = [
+    {name:"Toshkent, O‘zbekiston", lat:41.3, lng:69.2, iflos:45, yashil:55},
+    {name:"Samarqand, O‘zbekiston", lat:39.6, lng:66.9, iflos:38, yashil:62},
+    {name:"Andijon, O‘zbekiston", lat:40.8, lng:72.3, iflos:50, yashil:50},
+    {name:"New York, AQSh", lat:40.7, lng:-74.0, iflos:60, yashil:40},
+    {name:"Los Angeles, AQSh", lat:34.0, lng:-118.2, iflos:55, yashil:45},
+    {name:"London, Buyuk Britaniya", lat:51.5, lng:-0.1, iflos:55, yashil:45},
+    {name:"Paris, Fransiya", lat:48.9, lng:2.4, iflos:52, yashil:48},
+    {name:"Berlin, Germaniya", lat:52.5, lng:13.4, iflos:50, yashil:50},
+    {name:"Tokyo, Yaponiya", lat:35.7, lng:139.7, iflos:50, yashil:50},
+    {name:"Beijing, Xitoy", lat:39.9, lng:116.4, iflos:65, yashil:35},
+    {name:"Shanghai, Xitoy", lat:31.2, lng:121.5, iflos:60, yashil:40},
+    {name:"Moskva, Rossiya", lat:55.8, lng:37.6, iflos:48, yashil:52},
+    {name:"Delhi, Hindiston", lat:28.6, lng:77.2, iflos:70, yashil:30},
+    {name:"Mumbai, Hindiston", lat:19.0, lng:72.8, iflos:65, yashil:35},
+    {name:"Sydney, Avstraliya", lat:-33.9, lng:151.2, iflos:35, yashil:65},
+    {name:"Cairo, Misr", lat:30.0, lng:31.2, iflos:58, yashil:42},
+    {name:"Rio de Janeiro, Braziliya", lat:-22.9, lng:-43.2, iflos:40, yashil:60},
+    {name:"Santiago, Chili", lat:-33.4, lng:-70.7, iflos:50, yashil:50},
+    {name:"Toronto, Kanada", lat:43.7, lng:-79.4, iflos:45, yashil:55},
+    {name:"Mexico City, Meksika", lat:19.4, lng:-99.1, iflos:60, yashil:40},
+    {name:"Bangkok, Tailand", lat:13.7, lng:100.5, iflos:55, yashil:45},
+    {name:"Jakarta, Indoneziya", lat:-6.2, lng:106.8, iflos:65, yashil:35},
+    {name:"Lagos, Nigeriya", lat:6.5, lng:3.4, iflos:60, yashil:40},
+    {name:"Johannesburg, Janubiy Afrika", lat:-26.2, lng:28.0, iflos:50, yashil:50}
+  ];
+
+  // Rang funksiyasi: ifloslanish darajasiga qarab
+  function getColor(iflos){
+    return iflos > 65 ? '#e53935' :  // Qizil
+           iflos > 55 ? '#fb8c00' :  // Sariq-qizil
+           iflos > 45 ? '#ffee58' :  // Sariq
+                        '#43a047';   // Yashil
+  }
+
+  // Markerlar va popuplar
+  cities.forEach(function(city){
+    var circle = L.circle([city.lat, city.lng], {
+      color: getColor(city.iflos),
+      fillColor: getColor(city.iflos),
+      fillOpacity: 0.6,
+      radius: 50000 // radius shahar hajmiga mos
+    }).addTo(map);
+
+    circle.bindPopup(
+      `<b>${city.name}</b><br>
+       Ifloslanish: ${city.iflos}%<br>
+       Yashil hudud: ${city.yashil}%`
+    );
+  });
+</script>
+
+
+<section>
+  <!-- <div class="section-title" data-aos="fade-up">
+    <h2>Real vaqtda Havoning Ifloslanishi</h2>
+    <p>Viloyatlarda havoning ifloslanish darajasi (PM2.5)</p>
+  </div> -->
+
+  <div class="stats" id="live-stats">
+    <!-- Bu yerga JS orqali viloyatlar va ularning ifloslanishi kiritiladi -->
+  </div>
+</section>
+
+<script>
+// Misol uchun 12 viloyat
+const viloyatlar = [
+  "Toshkent","Samarqand","Fargʻona","Qoraqalpogʻiston",
+  "Namangan","Andijon","Buxoro","Xorazm",
+  "Navoiy","Sirdaryo","Jizzax","Qashqadaryo"
+];
+
+// Havoning ifloslanishini tasodifiy olish (demo uchun)
+function getRandomPM() {
+  return Math.floor(Math.random() * 100); // 0 - 100 µg/m³
+}
+
+function renderLiveStats() {
+  const container = document.getElementById("live-stats");
+  container.innerHTML = ""; // Tozalash
+
+  viloyatlar.forEach(v => {
+    const pm = getRandomPM();
+    const color = pm < 50 ? "#43a047" : pm < 100 ? "#fbc02d" : "#e53935";
+
+    const statBox = document.createElement("div");
+    statBox.classList.add("stat-box");
+    statBox.style.border = `3px solid ${color}`;
+
+    statBox.innerHTML = `
+      <h3 style="color:${color}">${pm} µg/m³</h3>
+      <span>${v} havosi PM2.5</span>
+    `;
+
+    container.appendChild(statBox);
+  });
+}
+
+// Dastlabki render
+renderLiveStats();
+
+// Har 1 daqiqada yangilash
+setInterval(renderLiveStats, 60000);
+</script>
+
+<section>
+  <div class="section-title" data-aos="fade-up">
+    <h2>Vaqt bo‘yicha ekologik o‘zgarish</h2>
+    <p>Viloyatlar bo‘yicha ifloslanish va yashil hudud foizlari</p>
+  </div>
+
+  <div class="chart-box" data-aos="zoom-in">
+    <canvas id="timelineChart"></canvas>
+  </div>
+
+  <div style="text-align:center; margin-top:20px;">
+    <label for="yearRange">Yil: <span id="currentYear">2018</span></label>
+    <input type="range" id="yearRange" min="2018" max="2026" value="2018">
+  </div>
+</section>
+
+<script>
+const ctx2 = document.getElementById('timelineChart').getContext('2d');
+
+// Misol ma'lumotlar
+const dataByYear = {
+  2018: { Toshkent: {green:50, red:50}, Samarqand: {green:55, red:45}, Fargona:{green:45, red:55} },
+  2019: { Toshkent: {green:52, red:48}, Samarqand: {green:57, red:43}, Fargona:{green:46, red:54} },
+  2020: { Toshkent: {green:53, red:47}, Samarqand: {green:58, red:42}, Fargona:{green:47, red:53} },
+  2021: { Toshkent: {green:54, red:46}, Samarqand: {green:59, red:41}, Fargona:{green:48, red:52} },
+  2022: { Toshkent: {green:55, red:45}, Samarqand: {green:60, red:40}, Fargona:{green:49, red:51} },
+  2023: { Toshkent: {green:56, red:44}, Samarqand: {green:61, red:39}, Fargona:{green:50, red:50} },
+  2024: { Toshkent: {green:57, red:43}, Samarqand: {green:62, red:38}, Fargona:{green:51, red:49} },
+  2025: { Toshkent: {green:58, red:42}, Samarqand: {green:63, red:37}, Fargona:{green:52, red:48} },
+  2026: { Toshkent: {green:60, red:40}, Samarqand: {green:64, red:36}, Fargona:{green:53, red:47} }
+};
+
+// Dastlabki yil
+let currentYear = 2018;
+
+const chartData = {
+  labels: ['Toshkent','Samarqand','Fargona'],
+  datasets: [
+    {
+      label:'Yashil hudud %',
+      data: Object.values(dataByYear[currentYear]).map(v=>v.green),
+      backgroundColor:'#43a047'
+    },
+    {
+      label:'Ifloslanish %',
+      data: Object.values(dataByYear[currentYear]).map(v=>v.red),
+      backgroundColor:'#e53935'
+    }
+  ]
+};
+
+const timelineChart = new Chart(ctx2, {
+  type: 'bar',
+  data: chartData,
+  options: {
+    responsive:true,
+    scales: {
+      y: { beginAtZero:true, max:100 }
+    }
+  }
+});
+
+// Slider event
+document.getElementById('yearRange').addEventListener('input', (e)=>{
+  currentYear = e.target.value;
+  document.getElementById('currentYear').textContent = currentYear;
+
+  // Ma'lumotlarni yangilash
+  timelineChart.data.datasets[0].data = Object.values(dataByYear[currentYear]).map(v=>v.green);
+  timelineChart.data.datasets[1].data = Object.values(dataByYear[currentYear]).map(v=>v.red);
+  timelineChart.update();
+});
+</script>
+
+<section>
+  <div class="section-title" data-aos="fade-up">
+    <h2>Viloyatlar va Davlatlar bo‘yicha Solishtirish</h2>
+    <p>O‘zbekiston viloyatlari va boshqa Markaziy Osiyo davlatlari ekologik ko‘rsatkichlari</p>
+  </div>
+
+  <div class="chart-box" data-aos="zoom-in">
+    <canvas id="compareChart"></canvas>
+  </div>
+
+  <div style="text-align:center; margin-top:20px;">
+    <label for="yearCompare">Yil: <span id="compareYear">2018</span></label>
+    <input type="range" id="yearCompare" min="2018" max="2026" value="2018">
+  </div>
+</section>
+
+<script>
+const ctx3 = document.getElementById('compareChart').getContext('2d');
+
+// Ma'lumotlar: Yashil hudud % va ifloslanish %
+const compareDataByYear = {
+  2018: {
+    Toshkent: {green:50, red:50}, Samarqand:{green:55, red:45}, Fargona:{green:45, red:55},
+    Kazakhstan:{green:47, red:53}, Kyrgyzstan:{green:60, red:40}, Tajikistan:{green:52, red:48}
+  },
+  2019: {
+    Toshkent: {green:52, red:48}, Samarqand:{green:57, red:43}, Fargona:{green:46, red:54},
+    Kazakhstan:{green:48, red:52}, Kyrgyzstan:{green:61, red:39}, Tajikistan:{green:53, red:47}
+  },
+  2020: {
+    Toshkent: {green:53, red:47}, Samarqand:{green:58, red:42}, Fargona:{green:47, red:53},
+    Kazakhstan:{green:49, red:51}, Kyrgyzstan:{green:62, red:38}, Tajikistan:{green:54, red:46}
+  },
+  2021: {
+    Toshkent: {green:54, red:46}, Samarqand:{green:59, red:41}, Fargona:{green:48, red:52},
+    Kazakhstan:{green:50, red:50}, Kyrgyzstan:{green:63, red:37}, Tajikistan:{green:55, red:45}
+  },
+  2022: {
+    Toshkent: {green:55, red:45}, Samarqand:{green:60, red:40}, Fargona:{green:49, red:51},
+    Kazakhstan:{green:51, red:49}, Kyrgyzstan:{green:64, red:36}, Tajikistan:{green:56, red:44}
+  },
+  2023: {
+    Toshkent: {green:56, red:44}, Samarqand:{green:61, red:39}, Fargona:{green:50, red:50},
+    Kazakhstan:{green:52, red:48}, Kyrgyzstan:{green:65, red:35}, Tajikistan:{green:57, red:43}
+  },
+  2024: {
+    Toshkent: {green:57, red:43}, Samarqand:{green:62, red:38}, Fargona:{green:51, red:49},
+    Kazakhstan:{green:53, red:47}, Kyrgyzstan:{green:66, red:34}, Tajikistan:{green:58, red:42}
+  },
+  2025: {
+    Toshkent: {green:58, red:42}, Samarqand:{green:63, red:37}, Fargona:{green:52, red:48},
+    Kazakhstan:{green:54, red:46}, Kyrgyzstan:{green:67, red:33}, Tajikistan:{green:59, red:41}
+  },
+  2026: {
+    Toshkent: {green:60, red:40}, Samarqand:{green:64, red:36}, Fargona:{green:53, red:47},
+    Kazakhstan:{green:55, red:45}, Kyrgyzstan:{green:68, red:32}, Tajikistan:{green:60, red:40}
+  }
+};
+
+// Dastlabki yil
+let compareYear = 2018;
+
+const compareChart = new Chart(ctx3, {
+  type: 'bar',
+  data: {
+    labels: ['Toshkent','Samarqand','Fargona','Qozog‘iston','Qirg‘iziston','Tojikiston'],
+    datasets: [
+      {
+        label:'Yashil hudud %',
+        data: Object.values(compareDataByYear[compareYear]).map(v=>v.green),
+        backgroundColor:'#43a047'
+      },
+      {
+        label:'Ifloslanish %',
+        data: Object.values(compareDataByYear[compareYear]).map(v=>v.red),
+        backgroundColor:'#fbc02d'
+      }
+    ]
+  },
+  options: {
+    responsive:true,
+    scales: { y: { beginAtZero:true, max:100 } }
+  }
+});
+
+// Slider event
+document.getElementById('yearCompare').addEventListener('input', (e)=>{
+  compareYear = e.target.value;
+  document.getElementById('compareYear').textContent = compareYear;
+
+  compareChart.data.datasets[0].data = Object.values(compareDataByYear[compareYear]).map(v=>v.green);
+  compareChart.data.datasets[1].data = Object.values(compareDataByYear[compareYear]).map(v=>v.red);
+  compareChart.update();
+});
+</script>
+
+<section style="padding:80px 10%; background:#f5f5f5">
+  <h2 style="text-align:center;font-size:32px">
+    Atrof-muhit inson hayotiga qanday ta’sir qiladi?
+  </h2>
+
+  <div style="
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    margin-top:60px;
+  ">
+
+    <!-- TOZA -->
+    <div id="cleanBox" style="
+      background:#e8f5e9;
+      padding:40px;
+      border-radius:20px;
+      text-align:center;
+      transition:.5s;
+    ">
+      <img src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" width="120">
+      <h3>Toza muhit</h3>
+      <p>Havo toza, ko‘p daraxt, kam stress</p>
+      <ul style="text-align:left">
+        <li>😊 Yaxshi kayfiyat</li>
+        <li>🫁 Sog‘lom nafas</li>
+        <li>💚 Kam kasallik</li>
+      </ul>
+    </div>
+
+    <!-- IFLОS -->
+    <div id="dirtyBox" style="
+      background:#ffebee;
+      padding:40px;
+      border-radius:20px;
+      text-align:center;
+      transition:.5s;
+    ">
+      <img src="https://cdn-icons-png.flaticon.com/512/2933/2933100.png" width="120">
+      <h3>Iflos muhit</h3>
+      <p>Smog, chiqindi, shovqin</p>
+      <ul style="text-align:left">
+        <li>😷 Nafas olish qiyin</li>
+        <li>💔 Ko‘proq kasallik</li>
+        <li>😞 Stress va charchoq</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div style="text-align:center;margin-top:50px">
+    <button onclick="setClean()" style="padding:15px 30px;border-radius:30px;border:none;background:#2e7d32;color:white;font-size:16px">
+      Toza shahar
+    </button>
+
+    <button onclick="setDirty()" style="padding:15px 30px;border-radius:30px;border:none;background:#c62828;color:white;font-size:16px;margin-left:20px">
+      Iflos shahar
+    </button>
+  </div>
+</section>
+
+<script>
+function setClean(){
+  document.getElementById('cleanBox').style.transform="scale(1.05)";
+  document.getElementById('dirtyBox').style.transform="scale(.95)";
+}
+
+function setDirty(){
+  document.getElementById('dirtyBox').style.transform="scale(1.05)";
+  document.getElementById('cleanBox').style.transform="scale(.95)";
+}
+</script>
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#f1f8e9;
+}
+header{
+  background:#1b5e20;
+  color:white;
+  padding:30px;
+  text-align:center;
+}
+section{
+  padding:50px 5%;
+}
+h2{text-align:center;color:#1b5e20;}
+
+#map{height:500px;border-radius:15px;}
+
+.flex{
+  display:flex;
+  gap:40px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.person{
+  background:white;
+  padding:20px;
+  width:280px;
+  border-radius:15px;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,.1);
+}
+
+.person.good{border-top:6px solid #2e7d32;}
+.person.bad{border-top:6px solid #c62828;}
+
+button{
+  padding:12px 18px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  background:#2e7d32;
+  color:white;
+  font-size:15px;
+}
+button:hover{opacity:.85;}
+
+.sim{
+  text-align:center;
+}
+.stat{
+  font-size:18px;
+  margin:10px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌍 EcoVision — Ekologik Simulyator</h1>
+  <p>Dunyo ekologiyasi, inson ta’siri va kelajak ssenariylari</p>
+</header>
+
+<!-- MAP -->
+<!-- <section>
+<h2>🌍 Dunyo ekologik xaritasi</h2>
+<div id="map"></div>
+</section> -->
+
+<!-- HUMAN COMPARISON -->
+<section>
+<h2>🧍 Inson xatti-harakati ta’siri</h2>
+<div class="flex">
+  <div class="person bad">
+    <h3>🚯 Musr tashlaydi</h3>
+    <p>Havo sifati: ❌</p>
+    <p>Sog‘liq: ❌</p>
+    <p>Kelajak: ❌</p>
+  </div>
+
+  <div class="person good">
+    <h3>♻️ Musr yig‘adi</h3>
+    <p>Havo sifati: ✅</p>
+    <p>Sog‘liq: ✅</p>
+    <p>Kelajak: ✅</p>
+  </div>
+</div>
+</section>
+
+<!-- SIMULATOR -->
+<section class="sim">
+<h2>🎮 Ekologik simulyator</h2>
+
+<div class="stat">🌿 Yashil hudud: <span id="green">50</span>%</div>
+<div class="stat">🏭 Ifloslanish: <span id="pollution">50</span>%</div>
+
+<button onclick="plantTree()">🌳 1 mln daraxt ekish</button>
+<button onclick="reduceCars()">🚗 Mashinalarni kamaytirish</button>
+<button onclick="addFilter()">🏭 Zavodga filtr qo‘yish</button>
+</section>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+// ================= MAP =================
+var map = L.map('map').setView([20,0],2);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+  maxZoom:18
+}).addTo(map);
+
+var cities = [
+ {name:"Toshkent",lat:41.3,lng:69.2,p:45},
+ {name:"New York",lat:40.7,lng:-74,p:60},
+ {name:"Tokyo",lat:35.6,lng:139.6,p:50},
+ {name:"Delhi",lat:28.6,lng:77.2,p:70},
+ {name:"Paris",lat:48.8,lng:2.3,p:52}
+];
+
+function color(p){
+ return p>65?'#c62828':p>50?'#f9a825':'#2e7d32';
+}
+
+cities.forEach(c=>{
+ L.circle([c.lat,c.lng],{
+  radius:60000,
+  color:color(c.p),
+  fillColor:color(c.p),
+  fillOpacity:.6
+ }).addTo(map).bindPopup(`<b>${c.name}</b><br>Ifloslanish: ${c.p}%`);
+});
+
+// ================= SIMULATOR =================
+let green=50, pollution=50;
+
+function update(){
+ document.getElementById("green").textContent=green;
+ document.getElementById("pollution").textContent=pollution;
+}
+
+function plantTree(){
+ green+=5; pollution-=5;
+ clamp();
+}
+
+function reduceCars(){
+ green+=3; pollution-=3;
+ clamp();
+}
+
+function addFilter(){
+ pollution-=7; green+=2;
+ clamp();
+}
+
+function clamp(){
+ if(green>100)green=100;
+ if(pollution<0)pollution=0;
+ update();
+}
+</script>
+
+<!-- ================= FOOTER / YAKUN ================= -->
+<section style="background:#1b5e20; color:white; padding:30px; text-align:center; border-radius:10px; margin-top:50px;">
+  <p>© 2026 EcoVision | Global Ekologiya Simulyatori</p>
+  <p>🌱 Kelajakni saqlash — har bir insonning vazifasi!</p>
+  <p>
+    <a href="https://leafletjs.com" target="_blank" style="color:#ffee58; text-decoration:underline;">Leaflet JS</a> bilan yaratilgan
+  </p>
+</section>
+
+
+</body>
+</html>
+
+
+<footer>
+    <p>© 2026 | Ekologiya va Yashil Kelajak Loyihasi</p>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({duration:1200, once:true});
+
+const ctx = document.getElementById('ecoChart');
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Toshkent','Samarqand','Fargʻona','Qoraqalpogʻiston'],
+        datasets: [
+            {
+                label:'Ifloslanish %',
+                data:[45,38,52,60],
+                backgroundColor:'#e53935'
+            },
+            {
+                label:'Yashil hudud %',
+                data:[55,62,48,40],
+                backgroundColor:'#43a047'
+            }
+        ]
+    }
+});
+</script>
+
+</body>
+</html>
